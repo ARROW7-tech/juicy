@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Castel Job Hub - Nigeria's Premier Job Portal | Find Jobs in Nigeria</title>
+    <meta name="description" content="Find your dream job in Nigeria. Castel Job Hub connects job seekers with top employers. Post jobs, apply online, and advance your career today!">
+    <meta name="keywords" content="jobs in Nigeria, job portal, career opportunities, job search, employment Nigeria">
+    <meta name="author" content="Castel Job Hub">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Tags for Social Media -->
+    <meta property="og:title" content="Castel Job Hub - Find Jobs in Nigeria">
+    <meta property="og:description" content="Your gateway to amazing career opportunities in Nigeria">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon (Website Icon) - Replace with your icon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232563eb'/%3E%3Ctext x='50' y='67' font-size='50' text-anchor='middle' fill='white' font-weight='bold'%3ECJ%3C/text%3E%3C/svg%3E">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('./images/logo.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: -1;
+        }
+
+        .header {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #2563eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .logo-text {
+            color: #1e40af;
+        }
+        
+        .logo-text span {
+            color: #2563eb;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e293b;
+            cursor: pointer;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        button {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .section {
+            display: none;
+            padding: 40px 0;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            background: white;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin: 10px 0;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        form {
+            max-width: 550px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .message {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .message.success {
+            background: #dcfce7;
+            color: #166534;
+            display: block;
+            border-left: 4px solid #22c55e;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            display: block;
+            border-left: 4px solid #ef4444;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #0f172a;
+            margin-bottom: 24px;
+            border-left: 4px solid #3b82f6;
+            padding-left: 15px;
+        }
+
+        .job-title {
+            color: #1e40af;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .company-name {
+            color: #3b82f6;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .job-details {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .job-detail-tag {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .salary {
+            color: #059669;
+            font-weight: 700;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            background: #f1f5f9;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .auth-tab.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(30, 64, 175, 0.05));
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #475569;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 0 20px;
+            margin-top: 40px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #64748b;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: #2563eb;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #2563eb;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            background: #1d4ed8;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+        }
+
+        /* Loading Spinner */
+        .loader {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #2563eb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            z-index: 1000;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .loader.active {
+            display: block;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .stat-label {
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            nav { flex-direction: column; gap: 15px; }
+            .hero h1 { font-size: 28px; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .social-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader" id="loader"></div>
+
+    <div class="header">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <div class="logo-icon"><img src="./images/logo.jpeg"  width="50px" alt="Castel Job Hub Logo"></div>
+                    <div class="logo-text">Castel<span>Job Hub</span></div>
+                </div>
+                <ul class="nav-links" id="navLinks"></ul>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Auth Section -->
+        <div id="authSection" class="section active">
+            <div class="hero">
+                <h1>Castel Job Hub</h1>
+                <p>Your gateway to amazing career opportunities in Nigeria and beyond!</p>
+            </div>
+            <div class="stats" id="statsSection">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalJobsStat">0</div>
+                    <div class="stat-label">Available Jobs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCompaniesStat">0</div>
+                    <div class="stat-label">Companies Hiring</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalUsersStat">0</div>
+                    <div class="stat-label">Active Job Seekers</div>
+                </div>
+            </div>
+            <div class="card" style="max-width: 500px; margin: 0 auto;">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="showAuthTab('login')">Login</button>
+                    <button class="auth-tab" onclick="showAuthTab('register')">Register</button>
+                </div>
+                
+                <div id="loginDiv">
+                    <div id="loginMessage" class="message"></div>
+                    <input type="email" id="loginEmail" placeholder="Email address" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button class="btn-primary" onclick="login()" style="width: 100%;">Login</button>
+                    <p style="margin-top: 15px; text-align: center; font-size: 13px;">
+                        Demo: admin@casteljobhub.com / admin123
+                    </p>
+                </div>
+                
+                <div id="registerDiv" style="display:none;">
+                    <div id="registerMessage" class="message"></div>
+                    <input type="text" id="regName" placeholder="Full name" required>
+                    <input type="email" id="regEmail" placeholder="Email address" required>
+                    <input type="password" id="regPassword" placeholder="Password (min 6 characters)" required>
+                    <select id="regRole">
+                        <option value="jobseeker">Job Seeker - Find jobs</option>
+                        <option value="employer">Employer - Post jobs</option>
+                    </select>
+                    <button class="btn-primary" onclick="register()" style="width: 100%;">Create Account</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Browse Jobs Section -->
+        <div id="browseSection" class="section">
+            <h2>Browse Jobs</h2>
+            <div class="card">
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <input type="text" id="searchInput" placeholder="Search by title or company..." style="flex: 2;" onkeyup="loadJobs()">
+                    <select id="categoryFilter" style="flex: 1;" onchange="loadJobs()">
+                        <option value="">All Categories</option>
+                        <option value="Technology">💻 Technology</option>
+                        <option value="Marketing">📢 Marketing</option>
+                        <option value="Sales">💰 Sales</option>
+                        <option value="Design">🎨 Design</option>
+                        <option value="Finance">📊 Finance</option>
+                        <option value="hospitality">🏨 Hospitality</option>
+                    </select>
+                    <select id="typeFilter" style="flex: 1;" onchange="loadJobs()">
+                        <option value="">All Types</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                </div>
+            </div>
+            <div id="jobsList" class="grid"></div>
+        </div>
+
+        <!-- Post Job Section -->
+        <div id="postSection" class="section">
+            <h2>Post a New Job</h2>
+            <form id="postJobForm">
+                <input type="text" id="jobTitle" placeholder="Job title *" required>
+                <input type="text" id="company" placeholder="Company name *" required>
+                <select id="category" required>
+                    <option value="Technology">💻 Technology</option>
+                    <option value="Marketing">📢 Marketing</option>
+                    <option value="Sales">💰 Sales</option>
+                    <option value="Design">🎨 Design</option>
+                    <option value="Finance">📊 Finance</option>
+                    <option value="hospitality">🏨 Hospitality</option>
+                </select>
+                <select id="type" required>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Remote">Remote</option>
+                    <option value="Contract">Contract</option>
+                </select>
+                <input type="text" id="location" placeholder="Location *" required>
+                <input type="number" id="salary" placeholder="Annual salary (₦ NGN or USD) *" required>
+                <textarea id="description" rows="6" placeholder="Job description, requirements, benefits..." required></textarea>
+                <button type="submit" class="btn-primary" style="width: 100%;">Post Job</button>
+            </form>
+        </div>
+
+        <!-- My Jobs Section -->
+        <div id="myJobsSection" class="section">
+            <h2>My Posted Jobs</h2>
+            <div id="myJobsList" class="grid"></div>
+        </div>
+
+        <!-- My Applications Section -->
+        <div id="applicationsSection" class="section">
+            <h2>My Job Applications</h2>
+            <div id="applicationsList" class="grid"></div>
+        </div>
+
+        <!-- About Section -->
+        <div id="aboutSection" class="section">
+            <h2>About Castel Job Hub</h2>
+            <div class="card">
+                <h3>Who We Are</h3>
+                <p style="margin: 15px 0; line-height: 1.6;">Castel Job Hub is Nigeria's premier job portal connecting talented professionals with leading employers across Africa. Founded with a mission to bridge the gap between job seekers and employers, we've helped thousands find their dream careers.</p>
+                
+                <h3>Our Mission</h3>
+                <p style="margin: 15px 0; line-height: 1.6;">To empower job seekers with the tools and opportunities they need to succeed, while providing employers with a platform to find the best talent.</p>
+                
+                <h3>Why Choose Us</h3>
+                <ul style="margin: 15px 0 0 20px; line-height: 1.8; color: #475569;">
+                    <li>✓ Thousands of verified job listings</li>
+                    <li>✓ Direct connection with employers</li>
+                    <li>✓ Free job posting for companies</li>
+                    <li>✓ Easy application process</li>
+                    <li>✓ Career resources and tips</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div id="contactSection" class="section">
+            <h2>Contact Us</h2>
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <form id="contactForm">
+                    <input type="text" id="contactName" placeholder="Your Name" required>
+                    <input type="email" id="contactEmail" placeholder="Your Email" required>
+                    <input type="text" id="contactSubject" placeholder="Subject" required>
+                    <textarea id="contactMessage" rows="5" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+                <div style="margin-top: 30px; text-align: center;">
+                    <p>📧 Email: info@castelresources.com</p>
+                    <p>📞 Phone: +234 806 815 0705</p>
+                    <p>📍 Address: Porthacourt, Nigeria</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Castel Job Hub</h4>
+                    <p>Nigeria's premier job portal connecting talent with opportunity.</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">🐦</a>
+                        <a href="#">📷</a>
+                        <a href="#">💼</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <p><a onclick="showSection('browseSection')">Browse Jobs</a></p>
+                    <p><a onclick="showSection('aboutSection')">About Us</a></p>
+                    <p><a onclick="showSection('contactSection')">Contact</a></p>
+                    <p><a href="#" onclick="showPrivacyPolicy()">Privacy Policy</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>For Employers</h4>
+                    <p><a onclick="showSection('postSection')">Post a Job</a></p>
+                    <p><a href="#">Browse Candidates</a></p>
+                    <p><a href="#">Pricing</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📧 info@castelresources.com</p>
+                    <p>📞 +234 806 815 0705</p>
+                    <p>📍 Porthacourt, Nigeria</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Castel Job Hub - Find your dream job. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Storage
+        let users = JSON.parse(localStorage.getItem('users')) || [
+            { id: 1, name: "Admin User", email: "admin@casteljobhub.com", password: "admin123", role: "admin" }
+        ];
+        
+        let jobs = JSON.parse(localStorage.getItem('jobs')) || [
+            { id: 1, title: "Frontend Developer", company: "TechCorp", category: "Technology", type: "Full-time", location: "Lagos, Nigeria", salary: 4500000, description: "Looking for a React developer to join our team.", employerId: 1 },
+            { id: 2, title: "Marketing Manager", company: "Marketing Pro", category: "Marketing", type: "Remote", location: "Remote", salary: 3500000, description: "Lead our marketing campaigns.", employerId: 1 },
+            { id: 3, title: "Sales Executive", company: "SalesHub", category: "Sales", type: "Full-time", location: "Abuja, Nigeria", salary: 3000000, description: "Join our sales team.", employerId: 1 }
+        ];
+        
+        let applications = JSON.parse(localStorage.getItem('applications')) || [];
+        let contacts = JSON.parse(localStorage.getItem('contacts')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+        function showLoader() {
+            document.getElementById('loader').classList.add('active');
+            setTimeout(() => document.getElementById('loader').classList.remove('active'), 500);
+        }
+
+        function saveData() {
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('jobs', JSON.stringify(jobs));
+            localStorage.setItem('applications', JSON.stringify(applications));
+            localStorage.setItem('contacts', JSON.stringify(contacts));
+            if (currentUser) localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            else localStorage.removeItem('currentUser');
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('totalJobsStat').textContent = jobs.length;
+            document.getElementById('totalCompaniesStat').textContent = [...new Set(jobs.map(j => j.company))].length;
+            document.getElementById('totalUsersStat').textContent = users.filter(u => u.role === 'jobseeker').length;
+        }
+
+        function updateNav() {
+            const navLinks = document.getElementById('navLinks');
+            if (currentUser) {
+                let navHtml = `<li><a onclick="showSection('browseSection')">Browse Jobs</a></li>
+                               <li><a onclick="showSection('aboutSection')">About</a></li>
+                               <li><a onclick="showSection('contactSection')">Contact</a></li>`;
+                if (currentUser.role === 'employer') navHtml += `<li><a onclick="showSection('postSection')">Post Job</a></li><li><a onclick="showSection('myJobsSection')">My Jobs</a></li>`;
+                if (currentUser.role === 'jobseeker') navHtml += `<li><a onclick="showSection('applicationsSection')">My Applications</a></li>`;
+                if (currentUser.role === 'admin') navHtml += `<li><a onclick="showAdminPanel()">Admin</a></li>`;
+                navHtml += `<li><a onclick="logout()" style="color:#2563eb;">👋 ${currentUser.name} | Logout</a></li>`;
+                navLinks.innerHTML = navHtml;
+            } else {
+                navLinks.innerHTML = `<li><a onclick="showSection('authSection')">Login/Register</a></li>
+                                      <li><a onclick="showSection('aboutSection')">About</a></li>
+                                      <li><a onclick="showSection('contactSection')">Contact</a></li>`;
+            }
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            if (sectionId === 'browseSection') loadJobs();
+            if (sectionId === 'myJobsSection') loadMyJobs();
+            if (sectionId === 'applicationsSection') loadMyApplications();
+        }
+
+        function showPrivacyPolicy() {
+            alert("Privacy Policy\n\nWe value your privacy. Your data is safe with us. We don't share your information with third parties.");
+        }
+
+        function showAdminPanel() {
+            if (currentUser?.role !== 'admin') return;
+            alert(`📊 Admin Dashboard\n\n👥 Users: ${users.length}\n💼 Jobs: ${jobs.length}\n📝 Applications: ${applications.length}\n📧 Contacts: ${contacts.length}`);
+        }
+
+        function showAuthTab(tab) {
+            document.getElementById('loginDiv').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('registerDiv').style.display = tab === 'register' ? 'block' : 'none';
+            document.querySelectorAll('.auth-tab').forEach((t, i) => {
+                t.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'register' && i === 1));
+            });
+        }
+
+        function login() {
+            const user = users.find(u => u.email === document.getElementById('loginEmail').value && u.password === document.getElementById('loginPassword').value);
+            if (user) {
+                currentUser = user;
+                saveData();
+                updateNav();
+                showSection('browseSection');
+                loadJobs();
+                document.getElementById('loginMessage').className = 'message';
+            } else {
+                const msg = document.getElementById('loginMessage');
+                msg.textContent = '❌ Invalid email or password';
+                msg.className = 'message error';
+                setTimeout(() => msg.className = 'message', 3000);
+            }
+        }
+
+        function register() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+            
+            if (!name || !email || !password) return alert('Please fill all fields');
+            if (password.length < 6) return alert('Password must be at least 6 characters');
+            if (users.find(u => u.email === email)) return alert('Email already exists');
+            
+            const newUser = { id: users.length + 1, name, email, password, role, createdAt: new Date().toISOString() };
+            users.push(newUser);
+            currentUser = newUser;
+            saveData();
+            updateNav();
+            showSection('browseSection');
+            loadJobs();
+        }
+
+        function logout() { currentUser = null; localStorage.removeItem('currentUser'); updateNav(); showSection('authSection'); }
+
+        function loadJobs() {
+            const search = document.getElementById('searchInput')?.value.toLowerCase() || '';
+            const category = document.getElementById('categoryFilter')?.value || '';
+            const type = document.getElementById('typeFilter')?.value || '';
+            
+            let filtered = jobs.filter(job => {
+                const matchSearch = job.title.toLowerCase().includes(search) || job.company.toLowerCase().includes(search);
+                const matchCategory = !category || job.category === category;
+                const matchType = !type || job.type === type;
+                return matchSearch && matchCategory && matchType;
+            });
+            
+            const container = document.getElementById('jobsList');
+            if (!filtered.length) { container.innerHTML = '<div class="empty-state">📭 No jobs found</div>'; return; }
+            
+            container.innerHTML = filtered.map(job => `
+                <div class="card">
+                    <div class="job-title">${escapeHtml(job.title)}</div>
+                    <div class="company-name">🏢 ${escapeHtml(job.company)}</div>
+                    <div class="salary">💰 ${typeof job.salary === 'number' ? job.salary.toLocaleString() : job.salary}/year</div>
+                    <div class="job-details">
+                        <span class="job-detail-tag">📁 ${job.category}</span>
+                        <span class="job-detail-tag">⏰ ${job.type}</span>
+                        <span class="job-detail-tag">📍 ${job.location}</span>
+                    </div>
+                    <p style="margin:15px 0;">${escapeHtml(job.description.substring(0, 100))}...</p>
+                    ${currentUser?.role === 'jobseeker' ? `<button class="btn-primary" onclick="applyForJob(${job.id})">📝 Apply Now</button>` : ''}
+                    ${currentUser?.role === 'employer' && job.employerId === currentUser.id ? `<button class="btn-danger" onclick="deleteJob(${job.id})">🗑️ Delete</button>` : ''}
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('postJobForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (currentUser?.role !== 'employer') return alert('Only employers can post jobs');
+            jobs.push({ id: Date.now(), title: document.getElementById('jobTitle').value, company: document.getElementById('company').value, category: document.getElementById('category').value, type: document.getElementById('type').value, location: document.getElementById('location').value, salary: parseInt(document.getElementById('salary').value), description: document.getElementById('description').value, employerId: currentUser.id, createdAt: new Date().toISOString() });
+            saveData();
+            alert('✅ Job posted!');
+            e.target.reset();
+            showSection('browseSection');
+            loadJobs();
+        });
+
+        function loadMyJobs() {
+            const myJobs = jobs.filter(j => j.employerId === currentUser?.id);
+            const container = document.getElementById('myJobsList');
+            if (!myJobs.length) { container.innerHTML = '<div class="empty-state">📭 No jobs posted yet</div>'; return; }
+            container.innerHTML = myJobs.map(job => `<div class="card"><div class="job-title">${job.title}</div><div class="company-name">🏢 ${job.company}</div><div class="salary">💰 ${job.salary.toLocaleString()}/year</div><button class="btn-danger" onclick="deleteJob(${job.id})">🗑️ Delete</button></div>`).join('');
+        }
+
+        function deleteJob(id) {
+            if (confirm('Delete this job?')) {
+                jobs = jobs.filter(j => j.id !== id);
+                applications = applications.filter(a => a.jobId !== id);
+                saveData();
+                loadMyJobs();
+                loadJobs();
+            }
+        }
+
+        function applyForJob(jobId) {
+            if (!currentUser) return alert('Please login first');
+            if (currentUser.role !== 'jobseeker') return alert('Only job seekers can apply');
+            if (applications.find(a => a.jobId === jobId && a.applicantId === currentUser.id)) return alert('Already applied');
+            
+            const name = prompt("Full name:", currentUser.name);
+            if (!name) return;
+            const email = prompt("Email:", currentUser.email);
+            if (!email) return;
+            const phone = prompt("Phone number:");
+            const coverLetter = prompt("Why are you a good fit?");
+            
+            applications.push({ id: Date.now(), jobId, jobTitle: jobs.find(j => j.id === jobId).title, company: jobs.find(j => j.id === jobId).company, applicantId: currentUser.id, applicantName: name, applicantEmail: email, phone, coverLetter, status: "Pending", appliedAt: new Date().toISOString() });
+            saveData();
+            alert('✅ Application submitted!');
+            loadMyApplications();
+        }
+
+        function loadMyApplications() {
+            const myApps = applications.filter(a => a.applicantId === currentUser?.id);
+            const container = document.getElementById('applicationsList');
+            if (!myApps.length) { container.innerHTML = '<div class="empty-state">📭 No applications yet</div>'; return; }
+            container.innerHTML = myApps.map(app => `<div class="card"><div class="job-title">${app.jobTitle}</div><div class="company-name">🏢 ${app.company}</div><div class="job-details"><span>📅 ${new Date(app.appliedAt).toLocaleDateString()}</span><span>📊 ${app.status}</span></div><p><strong>Cover Letter:</strong> ${app.coverLetter}</p></div>`).join('');
+        }
+
+        document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contacts.push({ id: Date.now(), name: document.getElementById('contactName').value, email: document.getElementById('contactEmail').value, subject: document.getElementById('contactSubject').value, message: document.getElementById('contactMessage').value, createdAt: new Date().toISOString() });
+            saveData();
+            alert('✅ Message sent! We\'ll get back to you soon.');
+            e.target.reset();
+        });
+
+        function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m])); }
+
+        updateNav();
+        updateStats();
+        if (currentUser) { showSection('browseSection'); loadJobs(); }
+        else showSection('authSection');
+    </script>
+</body>
+</html>
